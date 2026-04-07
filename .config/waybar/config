@@ -1,0 +1,143 @@
+{
+  "output": [
+    "DP-1"
+  ],
+  "position": "top",
+  "margin-left": 300,
+  "margin-right": 300,
+  "margin-top": 10,
+  "spacing": 4,
+  "modules-left": [
+    "hyprland/workspaces"
+  ],
+  "modules-center": [
+    "wlr/taskbar"
+  ],
+  "modules-right": [
+    "cpu",
+    "memory",
+    "clock",
+    "group/group-power"
+  ],
+  "memory": {
+    "interval": 1,
+    "format": "Mem {used:0.1f}G",
+    "max-length": 14
+  },
+  "privacy": {
+    "icon-spacing": 4,
+    "icon-size": 18,
+    "transition-duration": 250,
+    "modules": [
+      {
+        "type": "screenshare",
+        "tooltip": true,
+        "tooltip-icon-size": 24
+      },
+      {
+        "type": "audio-out",
+        "tooltip": true,
+        "tooltip-icon-size": 24
+      },
+      {
+        "type": "audio-in",
+        "tooltip": true,
+        "tooltip-icon-size": 24
+      }
+    ],
+    "ignore-monitor": true,
+    "ignore": [
+      {
+        "type": "audio-in",
+        "name": "cava"
+      },
+      {
+        "type": "screenshare",
+        "name": "obs"
+      }
+    ]
+  },
+  "clock": {
+    "interval": 60,
+    "format": "{:%I:%M %p}",
+    "tooltip-format": "{:%m-%d-%Y}",
+    "timezone": "America/North_Dakota/Beulah"
+  },
+  "hyprland/workspaces": {
+    "format": "{icon}",
+    "on-click": "activate",
+    "all-outputs": true,
+    "persistent-workspaces": {
+      "*": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "format-icons": {
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5"
+    }
+  },
+  "wlr/taskbar": {
+    "icon-size": 20,
+    "tooltip": false,
+    "on-click": "activate",
+    "on-click-middle": "close"
+  },
+  "cpu": {
+    "interval": 1,
+    "format": "CPU {usage}%",
+    "max-length": 10,
+    "states": {
+      "warning": 85,
+      "critical": 95
+    }
+  },
+  "group/group-power": {
+    "orientation": "inherit",
+    "drawer": {
+      "transition-duration": 500,
+      "children-class": "not-power",
+      "transition-left-to-right": false
+    },
+    "modules": [
+      "custom/power",
+      "custom/quit",
+      "custom/lock",
+      "custom/reboot"
+    ]
+  },
+  "custom/quit": {
+    "format": "󰗼",
+    "tooltip": false,
+    "on-click": "hyprctl dispatch exit"
+  },
+  "custom/lock": {
+    "format": "󰍁",
+    "tooltip": false,
+    "on-click": "swaylock"
+  },
+  "custom/reboot": {
+    "format": "󰜉",
+    "tooltip": false,
+    "on-click": "reboot"
+  },
+  "custom/power": {
+    "format": "",
+    "tooltip": false,
+    "on-click": "shutdown now"
+  },
+  "colors": {
+    "background": "#0e1420",
+    "statusline": "#1e2d47",
+    "focused_workspace": "#35d455",
+    "active_module": "#ffc820",
+    "warning": "#d08010",
+    "critical": "#ff3535"
+  }
+}

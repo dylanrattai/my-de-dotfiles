@@ -1,0 +1,8 @@
+@theme "~/.config/rofi/style.rasi"
+
+configuration {
+	modi: "drun,audio:~/.config/rofi/scripts/audio.sh,bluetooth:~/.config/rofi/scripts/bluetooth.sh,network:~/.config/rofi/scripts/network.sh";
+	show: "drun";
+	kb-mode-next: "Tab";
+	kb-element-next: "";
+}
